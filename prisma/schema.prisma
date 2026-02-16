@@ -1,0 +1,167 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Hotel {
+  TODOS
+  HOT_BEACH_SUITE
+  HOT_BEACH_RESORT
+  MABU_THERMAS
+  JAPARATINGA
+}
+
+model Usuario {
+  id             String          @id @default(cuid())
+  nome           String?
+  email          String          @unique
+  password       String
+  isAdmin        Boolean         @default(false)
+  isOnline       Boolean         @default(false) @map("is_online")
+  lastOnline     DateTime?       @map("last_online")
+  linkWhatsApp   String?         @map("link_whatsapp")
+  Cotacao        Cotacao[]
+  hotel          Hotel           @default(TODOS)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  forgotPassword forgotPassword?
+
+  @@map("funcionario")
+}
+
+model forgotPassword {
+  id        String   @id @default(cuid())
+  token     String
+  expireAt  DateTime @map("expire_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  Usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  usuarioId String   @unique
+
+  @@map("forgot_password_admin")
+}
+
+model Cotacao {
+  id                  String  @id @default(cuid())
+  nomeUsuario         String  @map("nome_usuario")
+  emailUsuario        String  @map("email_usuario")
+  suite               String?
+  checkIn             String  @map("check_in")
+  checkOut            String  @map("check_out")
+  porcentagemDesconto Int     @default(30) @map("porcentagem_desconto")
+  adultos             Int     @default(0)
+  criancas            Int     @default(0)
+  quantidadeDeQuartos Int     @default(0) @map("quantidade_de_quartos")
+  precoCafeDaManha    Float   @default(0) @map("preco_cafe_da_manha")
+  precoCafeEJantar    Float   @default(0) @map("preco_cafe_e_jantar")
+  precoPensaoCompleta Float   @default(0) @map("preco_pensao_completa")
+  usuarioId           String  @map("usuarioId")
+  hotel               Hotel   @default(MABU_THERMAS)
+
+  cotacaoCriancasInfoIdade cotacaoCriancasInfoIdade[]
+  Reserva                  Reserva[]
+  createdAt                DateTime                   @default(now())
+  usuario                  Usuario                    @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@map("cotacao")
+}
+
+model cotacaoCriancasInfoIdade {
+  id        Int     @id @default(autoincrement())
+  idade     Int
+  cotacao   Cotacao @relation(fields: [cotacaoId], references: [id], onDelete: Cascade)
+  cotacaoId String  @map("cotacao_id")
+
+  @@map("cotacao_criancas")
+}
+
+enum StatusReserva {
+  PENDENTE
+  CONFIRMADA
+  CANCELADA
+}
+
+enum Opcao {
+  precoCafeDaManha
+  precoCafeEJantar
+  precoPensaoCompleta
+}
+
+model Reserva {
+  id                        String        @id @default(cuid())
+  numeroReserva             Int           @unique @default(autoincrement())
+  rgCPF                     String        @map("rg_cpf")
+  telefone                  String
+  quantidadeDeAcompanhantes Int           @map("quantidade_de_acompanhantes")
+  adicional                 String?
+  valorAdicional            Float?        @default(0) @map("valor_adicional")
+  cotacaoId                 String        @map("cotacao_id")
+  status                    StatusReserva @default(PENDENTE)
+  statusFinal               DateTime?     @map("status_final")
+  opcao                     Opcao
+  checkoutUrl               String?       @map("checkout_url")
+
+  cotacao             Cotacao               @relation(fields: [cotacaoId], references: [id], onDelete: Cascade)
+  reservaAcompanhante reservaAcompanhante[]
+  createdAt           DateTime              @default(now())
+  updatedAt           DateTime              @updatedAt
+
+  @@map("reserva")
+}
+
+model reservaAcompanhante {
+  id        Int      @id @default(autoincrement())
+  nome      String
+  Reserva   Reserva? @relation(fields: [reservaId], references: [id], onDelete: Cascade)
+  reservaId String   @map("reserva_id")
+
+  @@map("reserva_acompanhante")
+}
+
+model ConfiguracaoEmail {
+  id        String   @id @default(cuid())
+  nome      String
+  email     String
+  senha     String
+  host      String
+  port      Int
+  hotel     Hotel    @default(MABU_THERMAS)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([hotel])
+}
+
+model dadosClientesFormulario {
+  id            String   @id @default(cuid())
+  nomeCompleto  String
+  email         String
+  telefone      String
+  checkIn       String
+  checkOut      String
+  NumeroQuartos Int
+  adultos       Int
+  criancas      Int
+  isRegistered  Boolean  @default(false) @map("is_registered")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("dados_clientes_formulario")
+}
+
+model dadosPagamento {
+  id                    String   @id @default(cuid())
+  nome                  String
+  pix                   String
+  nome_setor_financeiro String
+  hotel                 Hotel
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  @@unique([hotel])
+  @@map("dados_pagamento")
+}

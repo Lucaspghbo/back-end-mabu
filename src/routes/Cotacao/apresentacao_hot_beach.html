@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apresentação Hot Beach</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "sans-serif";
+        overflow-x: hidden;
+        /* Evita rolagem horizontal */
+        max-width: 100vw;
+      }
+
+      .page-container {
+        width: 100%;
+        max-width: 210mm;
+        padding: 0; /* Removido padding geral */
+        margin: auto;
+      }
+
+      .header {
+        width: 100%;
+        height: 12vh;
+        min-height: 100px;
+        max-height: 100px;
+        text-align: left;
+        background-image: url("https://res.cloudinary.com/dumcjx5d8/image/upload/TITLE_p7jnhl.png");
+        background-size: 100% 100%;
+        background-position: center;
+        background-repeat: no-repeat;
+        padding: 0 10px;
+      }
+
+      .content {
+        text-align: center;
+        padding: 20px 0;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .title {
+        font-size: 2rem;
+        margin-bottom: 10px;
+      }
+
+      .subtitle {
+        font-size: 1.5rem;
+        margin: 20px 0 10px 0;
+        text-align: center;
+        font-weight: bold;
+      }
+
+      .text-section {
+        text-align: justify;
+        max-width: 100%;
+        padding: 0 20px; /* Mantido consistente com image-container */
+        width: 100%;
+        margin: 0 auto; /* Centraliza a seção */
+      }
+
+      .text {
+        font-size: 1rem;
+        line-height: 1.6;
+        margin: 1.5rem 0;
+        max-width: 100%;
+      }
+
+      .image-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 20px;
+        width: 100%;
+        padding: 0; /* Removido padding para ocupar 100% da largura */
+      }
+
+      .image-container img {
+        width: 100%;
+        height: auto;
+      }
+
+      .button-container {
+        margin: 20px;
+        text-align: center;
+      }
+
+      .button {
+        background-color: #007bff;
+        color: white;
+        padding: 10px 20px;
+        text-decoration: none;
+        border-radius: 5px;
+        font-size: 1.2rem;
+      }
+
+      .footer-band {
+        background-color: #140083 !important; /* Força a cor mesmo em modo noturno */
+        width: 100%;
+        padding: 20px 0;
+        margin-top: 0;
+        text-align: center;
+        color: white !important; /* Força a cor do texto */
+        border-top: 1px solid #140083;
+        position: relative;
+        border-radius: 0 0 8px 8px;
+        -webkit-appearance: none; /* Previne estilização do navegador */
+        -moz-appearance: none;
+        appearance: none;
+      }
+
+      .footer-text {
+        color: white !important; /* Força a cor do texto */
+        -webkit-text-fill-color: white !important; /* Força a cor em navegadores WebKit */
+      }
+
+      .footer-image {
+        width: 100%;
+        height: auto; /* Aumentado para 18vh */
+        min-height: 150px; /* Aumentado para 180px */
+        max-height: 200px; /* Aumentado para 220px */
+        background-size: contain;
+        background-image: url("https://firebasestorage.googleapis.com/v0/b/licitacao-c8322.appspot.com/o/ImagensCotacao%2FFooter%20Apenas%20texto.png?alt=media&token=6a9eb191-d65c-43f6-8c50-d1be8fe9d3e2");
+        background-position: center;
+        background-repeat: no-repeat;
+        margin-top: 5px;
+        position: relative;
+        left: 0;
+        right: 0;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        .footer-band {
+          background-color: #140083 !important;
+          color: white !important;
+        }
+
+        .footer-text {
+          color: white !important;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .header {
+          background-size: contain;
+          height: auto;
+          min-height: 70px;
+        }
+
+        .title {
+          font-size: 0.9rem;
+        }
+
+        .subtitle {
+          font-size: 0.9rem;
+        }
+
+        .text {
+          font-size: 0.6rem;
+          margin: 1rem 0; /* Ajustado o espaçamento para telas menores */
+          padding: 0 15px; /* Ajustado para telas menores */
+        }
+
+        .text-section {
+          padding: 0 15px; /* Ajustado para telas menores */
+        }
+
+        .button {
+          font-size: 1rem;
+          padding: 8px 16px;
+        }
+
+        .footer-band {
+          padding: 15px 10px;
+          margin-top: 10px;
+        }
+
+        .footer-text {
+          font-size: 0.8rem;
+          font-weight: bold;
+          padding: 0 15px;
+          text-align: center;
+        }
+
+        .content {
+          padding: 10px 0;
+        }
+
+        .text-section {
+          padding: 0 15px; /* Padding mantido apenas para text-section */
+        }
+
+        .image-container {
+          padding: 0; /* Removido padding para ocupar 100% da largura */
+        }
+
+        .text {
+          font-size: 0.6rem;
+          margin: 1rem 0;
+        }
+
+        .footer-image {
+          height: auto;
+          width: 100%;
+          min-height: 200px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .button {
+          font-size: 0.9rem;
+          padding: 6px 12px;
+        }
+
+        .footer-image {
+          width: 100%;
+          min-height: 200px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="page-container">
+      <div class="full-width height297mm font-sans">
+        <header class="header"></header>
+
+        <div class="content">
+          <h3 class="title">Hotel & Resort Hot Beach</h3>
+          <section class="text-section">
+            <p class="text">
+              O Hot Beach Parques & Resorts é um complexo formado por 04
+              resorts, pelo parque aquático Hot Beach Olímpia e pela Vila
+              Guarani. Com foco na qualidade do atendimento e experiências
+              exclusivas, oferecemos atividades e serviços para seu bem-estar e
+              descontração.
+            </p>
+            <p class="text">
+              Nossos resorts possuem acomodações amplas e confortáveis,
+              perfeitas para o seu descanso, além de área de lazer completa, com
+              equipe de entretenimento e piscinas quentinhas.
+            </p>
+            <p class="text">
+              Com mais de 20 atrações, o parque aquático Hot Beach Olímpia
+              oferece diversão para toda a família, gastronomia diversificada e
+              ambientes exclusivos. Tudo isso em um cenário aconchegante e
+              paradisíaco!
+            </p>
+          </section>
+          <!-- imagem do hot beach -->
+          <div class="image-container">
+            <img
+              src="https://res.cloudinary.com/dumcjx5d8/image/upload/CORPO_INICIAL-removebg-preview_lcaijc.png"
+              alt="Imagens Mabu"
+              class="image"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="full-width height297mm font-sans">
+        <section class="text-section">
+          <p class="text">
+            Cinco restaurantes e bares, praia e piscinas termais, quadras
+            esportivas, sala de jogos, SPA, tirolesa, Wake board, e muitos
+            outros espaços para uma estadia incrível. O resort está localizado
+            em uma das principais vias turísticas de Olímpia e possui águas
+            termais que mantém seu complexo de piscinas e praia com temperaturas
+            constantes acima de 30º graus para aproveitar em qualquer época do
+            ano. Além de toda estrutura do hotel, os hóspedes do Hot Beach têm
+            acesso exclusivo ao Hot Beach Park, um dos 5 parques aquáticos mais
+            visitados da América Latina!
+          </p>
+
+          <!-- <div class="button-container">
+            <a
+              href="https://www.hoteismabu.com.br/hoteis"
+              target="_blank"
+              class="button"
+            >
+              Mabu Bussines
+            </a>
+          </div> -->
+          <p class="text">
+            A sofisticação do Resort Hot Beach no coração de Oásis. O Hot Beach
+            Suítes é pensado para você que vem a Olímpia a lazer ou a negócios.
+            Aqui você encontra conforto, comodidade, alta gastronomia e uma
+            equipe preparada para atendê-lo. Tudo isso no centro da cidade, A
+            Vila Guarani é um novo espaço que vai transformar sua experiência no
+            Hot Beach Parques & Resorts em algo ainda mais extraordinário. Venha
+            se encantar e se divertir com a gente, aproveitando ao máximo cada
+            momento incrível que preparamos para você. Aqui, a magia acontece e
+            a alegria é contagiante!
+          </p>
+          <!-- 
+          <div class="button-container">
+            <a
+              href="https://www.hoteismabu.com.br/hoteis"
+              target="_blank"
+              class="button"
+            >
+              My Mabu
+            </a>
+          </div> -->
+          <p class="text">
+            Incrível empreendimento de férias de frente para o Park, parque
+            aquático termal. Localizado em Olímpia, faz parte do complexo de
+            lazer e entretenimento da Rede Hot Beach. Com infraestrutura
+            inteligente, o Hot Beach Suítes alia conforto, conveniência,
+            inovação, praticidade e diversão para toda a família.
+          </p>
+
+          <h3 class="subtitle">RESORT</h3>
+          <!-- imagem do resort -->
+          <div class="image-container">
+            <img
+              src="https://res.cloudinary.com/dumcjx5d8/image/upload/RESORT-removebg-preview_eyv6b7.png"
+              alt="imagem do resort"
+              class="image"
+            />
+          </div>
+          <p class="text">
+            Infraestrutura completa, áreas de lazer integradas à natureza e
+            muitas opções de entretenimento indoor e outdoor para lazer em
+            família. O Hot Beach Park o maior parque aquático da américa Latina
+            está aberto aos hóspedes para muita diversão! Curta a primeira praia
+            termal do país e o complexo de piscinas com águas termais. A alegria
+            da nossa Equipe de Recreação complementa a experiência memorável.
+          </p>
+
+          <h3 class="subtitle">Hot Beach Olímpia</h3>
+          <p class="text">
+            Bem-vindo ao Hot Beach Olímpia, um dos 5 parques aquáticos mais
+            visitados da América Latina! Aqui, diversão, conforto e momentos
+            inesquecíveis esperam por você e sua família. Nas nossas águas
+            quentinhas, cada mergulho é um convite para relaxar e se encantar. O
+            Hot Beach transforma o seu dia em uma experiência mágica
+          </p>
+
+          <h3 class="subtitle">Acomodações</h3>
+          <p class="text">
+            Se você busca hospedagem em Olímpia que combine diversão, conforto e
+            momentos inesquecíveis, o Hot Beach Suítes é o lugar ideal! Com
+            acomodações espaçosas para até 7 pessoas e uma estrutura completa,
+            oferecemos o cenário perfeito para relaxar, brincar e criar memórias
+            incríveis com quem você ama!
+          </p>
+          <!-- imagem do superior família -->
+          <div class="image-container">
+            <img
+              src="https://res.cloudinary.com/dumcjx5d8/image/upload/Footer_Cotacao_lcxtd5.png"
+              alt="footer"
+              class="image"
+            />
+          </div>
+        </section>
+      </div>
+
+      <!-- Footer movido para fora da section -->
+      <!-- <div class="footer-image"></div> -->
+    </div>
+  </body>
+</html>

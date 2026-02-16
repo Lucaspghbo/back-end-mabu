@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mabu Reservas</title>
+    <style>
+      /* Geral */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Sans-serif";
+      }
+
+      .container {
+        width: 60%;
+        height: 100%;
+        background-color: #ffffff;
+      }
+
+      .header {
+        width: 50%;
+        height: 12vh;
+        min-height: 100px;
+        max-height: 100px;
+        text-align: left;
+        background-image: url("./japaratinga/header.png");
+        background-size: 100% 100%;
+        background-position: center;
+        background-repeat: no-repeat;
+        padding: 0 10px;
+      }
+
+      .logo {
+        width: 60%;
+        /* Ajuste a largura para 100% do contêiner */
+        max-width: 720px;
+        /* Define um limite máximo de largura */
+        height: auto;
+        /* Mantém a proporção da altura */
+        object-fit: contain;
+        /* Garante que a imagem se ajuste ao contêiner sem distorcer */
+      }
+
+      .main {
+        width: 100%;
+      }
+
+      .image-container {
+        position: relative;
+        width: 50%;
+        height: auto;
+        display: flex;
+        justify-content: center;
+        margin-top: 0.5rem;
+        padding: 0 0.5rem;
+      }
+
+      .image {
+        width: 100%;
+        /* Ajusta a largura para 100% do contêiner */
+        height: auto;
+        /* Mantém a altura proporcional */
+        border-radius: 0.75rem;
+        object-fit: cover;
+      }
+
+      .content {
+        width: 100%;
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start; /* Alinha itens à esquerda */
+      }
+
+      .greeting {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .greeting-title {
+        font-size: 1.125rem;
+        color: #01245e;
+        font-weight: 600;
+      }
+
+      .greeting-name {
+        font-size: 1.125rem;
+        font-weight: 600;
+      }
+
+      .reservation-details {
+        display: flex;
+        flex-direction: column;
+        gap: 0; /* Remove o espaçamento entre elementos */
+        margin-top: 0.25rem;
+        width: 100%;
+      }
+
+      .details-title {
+        font-size: 1.125rem;
+        color: #01245e;
+        font-weight: 600;
+        margin-bottom: 0.5rem; /* Pequeno espaço após o título */
+      }
+
+      .details {
+        width: 100%;
+        font-size: 1.125rem;
+        font-weight: 600;
+        display: flex;
+        display: flex;
+        flex-wrap: wrap; /* Permite quebra para outra linha se necessário */
+        gap: 10px;
+      }
+
+      .details span {
+        width: 100%;
+        display: flex; /* Permite que o label e o valor fiquem na mesma linha */
+        justify-content: flex-start;
+        align-items: center;
+        padding: 0.1rem 0; /* Reduz o padding vertical */
+        margin: 0; /* Remove margens */
+      }
+
+      .details span .highlight {
+        margin-left: 0.5rem; /* Pequeno espaço entre o label e o valor */
+      }
+
+      .highlight {
+        color: #01245e;
+        display: flex;
+        align-items: start;
+        justify-content: start;
+      }
+
+      .divider {
+        width: 100%;
+        height: 40px;
+        object-fit: contain; /* Alterado para contain para manter proporção */
+        margin-left: 120px;
+        margin-top: 20px;
+      }
+
+      .payment-info {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        padding: 1rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+      }
+
+      .payment-title {
+        font-size: 1.125rem;
+        color: #01245e;
+        font-weight: 600;
+      }
+
+      .payment-methods {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+
+      .payment-method {
+        width: 25%;
+        text-align: center;
+        padding: 0.25rem;
+        padding-bottom: 0.5rem;
+        border-radius: 0.5rem;
+        border: 2px solid #01245e;
+      }
+
+      .payment-icon {
+        width: 100%;
+        /* Ajusta a largura para 100% do contêiner */
+        max-width: 50px;
+        /* Limite máximo da largura */
+        height: auto;
+        /* Mantém a proporção */
+        object-fit: contain;
+        border-radius: 0.75rem;
+      }
+
+      .payment-description {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #01245e;
+      }
+
+      /* Media query para dispositivos móveis */
+      @media (max-width: 768px) {
+        .payment-methods {
+          flex-wrap: wrap;
+        }
+        .payment-method {
+          width: 100%;
+          /* No mobile, cada item ocupa 100% de largura */
+        }
+      }
+
+      .payment-methods-grid {
+        display: flex;
+        flex-direction: row; /* Força layout horizontal */
+        flex-wrap: nowrap; /* Impede quebra de linha */
+        gap: 10px;
+        justify-content: flex-start;
+        align-items: stretch;
+        padding: 10px;
+        width: 30%;
+      }
+
+      .payment-method {
+        flex: 0 0 200px; /* Largura fixa sem shrink */
+        min-width: 200px; /* Garante largura mínima */
+        max-width: 200px; /* Limita largura máxima */
+        padding: 10px;
+        border: 2px solid #01245e;
+        border-radius: 0.5rem;
+      }
+
+      .payment-icon {
+        width: 120px;
+        height: 120px;
+        object-fit: contain;
+        margin-bottom: 10px;
+      }
+
+      .payment-description {
+        font-size: 0.7rem;
+        line-height: 1.2;
+        color: #01245e;
+        font-weight: 600;
+        width: 100%; /* Ocupa toda largura disponível */
+      }
+
+      /* Media query para dispositivos móveis */
+      @media (max-width: 768px) {
+        .payment-methods-grid {
+          overflow-x: auto; /* Permite rolagem em telas menores */
+          -webkit-overflow-scrolling: touch; /* Melhor rolagem em iOS */
+        }
+
+        .payment-method {
+          flex: 0 0 200px; /* Mantém tamanho fixo mesmo em mobile */
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="reserva-pdf">
+      <div class="container">
+        <header class="header"></header>
+
+        <main class="main">
+          <div class="image-container">
+            <img
+              src="./japaratinga/imagem_confirmacao.png"
+              class="image"
+              alt="Recepção Mabu"
+            />
+          </div>
+
+          <article class="content">
+            <div class="greeting">
+              <h2 class="greeting-title" style="color: #1F6890">Olá,</h2>
+              <h2 class="greeting-name" style="color: #1F6890">Teste</h2>
+            </div>
+
+            <div class="reservation-details">
+              <h2 class="details-title" style="color: #1F6890">
+                Recebemos o seu pedido de reserva para as seguintes observações:
+              </h2>
+
+              <div class="details">
+                <span>Quartos: <span class="highlight">3</span></span>
+                
+                <span>Hóspedes: <span class="highlight">2</span></span>
+                <span>Pensão: <span class="highlight">R$ 2.000,00</span></span>
+                <span>Adicional: <span class="highlight">R$ 800,00</span></span>
+                <span
+                  >Datas:
+                  <span class="highlight">25/08/2023 - 30/08/2023</span></span
+                >
+                <span>Valor: <span class="highlight">R$ 2.500,00</span></span>
+              </div>
+            </div>
+            <div class="container-divisor">
+              <img
+                src="https://firebasestorage.googleapis.com/v0/b/licitacao-c8322.appspot.com/o/ImagensCotacao%2Fdivisor.png?alt=media&token=b5b05c84-7fbd-4326-813d-2cdc7687104b"
+                width="300"
+                height="20"
+                alt="Separador"
+                class="divider"
+              />
+            </div>
+          </article>
+
+          <div class="payment-info">
+            <h2 class="payment-title">INFORMAÇÕES DE PAGAMENTO</h2>
+            <p>
+              Para a sua segurança, nunca realize o PIX caso não apareça o nome
+              da Empresa acima.
+            </p>
+            <p>
+              Todos os pagamentos são mediantes ao nosso CNPJ com o nome Mabu
+              Convention Thermas Resort.
+            </p>
+            <p>
+              Após o pagamento, encaminhe o comprovante de pagamento para o
+              especialista responsável pela sua reserva.
+            </p>
+            <p>Desde já, agradecemos pela sua preferência !!!</p>
+
+            <div class="payment-methods-grid">
+              <div class="payment-method">
+                <img
+                  src="https://firebasestorage.googleapis.com/v0/b/licitacao-c8322.appspot.com/o/ImagensCotacao%2Fbank.jpeg?alt=media&token=30187263-a682-4b8d-bcee-046c185bf00b"
+                  width="500"
+                  height="500"
+                  class="payment-icon"
+                  alt="Pagamento via Banco"
+                />
+                <p class="payment-description">
+                  PAGAMENTO RECEBIDO DIRETAMENTE PARA INSTITUIÇÃO EM NOME DO
+                  NOSSO HOTEL
+                </p>
+              </div>
+
+              <div class="payment-method">
+                <img
+                  src="https://firebasestorage.googleapis.com/v0/b/licitacao-c8322.appspot.com/o/ImagensCotacao%2Fpix.png?alt=media&token=d4196135-47af-4847-8d5f-1705af3beae0"
+                  width="500"
+                  height="500"
+                  class="payment-icon"
+                  alt="Pagamento via PIX"
+                />
+                <p class="payment-description">
+                  PAGAMENTOS VIA PIX COM 15% DESCONTO
+                </p>
+              </div>
+
+              <div class="payment-method">
+                <img
+                  src="https://firebasestorage.googleapis.com/v0/b/licitacao-c8322.appspot.com/o/ImagensCotacao%2Fcarteira.jpeg?alt=media&token=d54809a8-7b0a-4f09-9c20-eb05f71c4ea2"
+                  width="500"
+                  height="500"
+                  class="payment-icon"
+                  alt="Pagamento via PIX"
+                />
+                <p class="payment-description">
+                  PAGUE COM CARTÃO EM ATÉ 12X S/JUROS
+                </p>
+              </div>
+
+              <div class="payment-method">
+                <img
+                  src="https://firebasestorage.googleapis.com/v0/b/licitacao-c8322.appspot.com/o/ImagensCotacao%2Fmala.png?alt=media&token=dd2b03a6-5962-4c8f-80be-8426bdc8355f"
+                  width="500"
+                  height="500"
+                  class="payment-icon"
+                  alt="Confirmação de Reserva"
+                />
+                <p class="payment-description">
+                  RECEBA A SUA RESERVA APÓS A CONFIRMAÇÃO DE PAGAMENTO
+                </p>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
